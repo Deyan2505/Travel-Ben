@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import HeroStrip from "./hero-strip";
+import Motion, { Words } from "./motion";
 
 export type Language = "he" | "bg" | "en";
 type Theme = "light" | "dark";
@@ -578,6 +579,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
     <>
     <a className="skip-link" href="#main-content">{ui.skip}</a>
     <main className="site-shell" dir={copy.dir} id="main-content">
+      <Motion />
       <header className="topbar">
         <a className="brand" href="#top" aria-label={ui.home}>
           <img className="brand-logo" src="/travel-ben-logo.svg" width="330" height="96" alt="Travel Ben — Private Bulgaria" />
@@ -623,7 +625,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
         <div className="hero-shade" />
         <div className="hero-content page-width">
           <p className="eyebrow light">{copy.eyebrow}</p>
-          <h1>{copy.title}</h1>
+          <h1><Words text={copy.title} /></h1>
           <p className="hero-intro">{copy.intro}</p>
           <div className="hero-buttons">
             <a className="button button-gold" href="#contact">{copy.heroPrimary}<span aria-hidden="true">↗</span></a>
@@ -642,7 +644,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
       <section className="section tours-section" id="tours">
         <div className="page-width">
           <div className="section-heading split-heading">
-            <div><p className="eyebrow">{copy.toursKicker}</p><h2>{copy.toursTitle}</h2></div>
+            <div><p className="eyebrow">{copy.toursKicker}</p><h2><Words text={copy.toursTitle} /></h2></div>
             <p>{copy.toursIntro}</p>
           </div>
           <div className="tours-panel">
@@ -688,7 +690,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
       <section className="section transfers-section" id="transfers">
         <div className="page-width">
           <div className="section-heading split-heading">
-            <div><p className="eyebrow">{tr.kicker}</p><h2>{tr.title}</h2></div>
+            <div><p className="eyebrow">{tr.kicker}</p><h2><Words text={tr.title} /></h2></div>
             <p>{tr.intro}</p>
           </div>
           <div className="transfer-grid">
@@ -731,7 +733,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
       <section className="section gallery-section" id="gallery">
         <div className="page-width">
           <div className="section-heading split-heading gallery-heading">
-            <div><p className="eyebrow">{copy.galleryKicker}</p><h2>{copy.galleryTitle}</h2></div>
+            <div><p className="eyebrow">{copy.galleryKicker}</p><h2><Words text={copy.galleryTitle} /></h2></div>
             <p>{copy.galleryIntro}</p>
           </div>
           <div className="gallery-grid">
@@ -770,7 +772,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
           </div>
           <div className="guide-copy">
             <p className="eyebrow light">{copy.aboutKicker}</p>
-            <h2>{copy.aboutTitle}</h2>
+            <h2><Words text={copy.aboutTitle} /></h2>
             <p className="large-copy">{copy.aboutText}</p>
             <blockquote>“{copy.aboutQuote}”</blockquote>
             <div className="fact-grid">
@@ -783,14 +785,14 @@ export default function TravelBenPage({ language }: { language: Language }) {
       <section className="section car-section">
         <div className="page-width car-card">
           <div className="road-art" aria-hidden="true"><span>SOFIA</span><i /><b>→</b></div>
-          <div className="car-copy"><h2>{copy.carTitle}</h2><p>{copy.carText}</p></div>
+          <div className="car-copy"><h2><Words text={copy.carTitle} /></h2><p>{copy.carText}</p></div>
           <ul>{copy.carPoints.map((point) => <li key={point}><span aria-hidden="true">✓</span>{point}</li>)}</ul>
         </div>
       </section>
 
       <section className="section process-section" id="process">
         <div className="page-width">
-          <div className="section-heading centered"><p className="eyebrow">{copy.processKicker}</p><h2>{copy.processTitle}</h2></div>
+          <div className="section-heading centered"><p className="eyebrow">{copy.processKicker}</p><h2><Words text={copy.processTitle} /></h2></div>
           <div className="steps-grid">
             {copy.steps.map(([title, text], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}
           </div>
@@ -799,7 +801,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
 
       <section className="section faq-section" id="faq">
         <div className="page-width faq-grid">
-          <div className="faq-title"><p className="eyebrow">{copy.faqKicker}</p><h2>{copy.faqTitle}</h2><div className="faq-compass">✣</div></div>
+          <div className="faq-title"><p className="eyebrow">{copy.faqKicker}</p><h2><Words text={copy.faqTitle} /></h2><div className="faq-compass">✣</div></div>
           <div className="faq-list">
             {copy.faqs.map(([question, answer], index) => (
               <details key={question} open={index === 0}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>
@@ -812,7 +814,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
         <div className="page-width contact-grid">
           <div className="contact-copy">
             <p className="eyebrow light">{copy.ctaKicker}</p>
-            <h2>{copy.ctaTitle}</h2>
+            <h2><Words text={copy.ctaTitle} /></h2>
             <p>{copy.ctaText}</p>
             <a className="phone-link" href={`tel:+${PHONE}`}><small>{copy.direct}</small><strong>+359 89 793 2889</strong></a>
             <a className="mail-link" href="mailto:boianarie91@gmail.com">boianarie91@gmail.com</a>
