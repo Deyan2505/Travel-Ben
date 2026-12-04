@@ -16,6 +16,11 @@ const HERO_STRIP = [
   "/sofia-synagogue-hero-960.webp",
   "/tour-plovdiv-old-town-640.webp",
   "/spa-pool-panorama-640.webp",
+  "/gallery-bridge-640.webp",
+  "/gallery-house-640.webp",
+  "/gallery-lake-640.webp",
+  "/gallery-chairlift-640.webp",
+  "/gallery-rock-640.webp",
 ];
 const TOUR_PHOTOS = [
   "/tour-sofia-vitosha.webp",
@@ -37,6 +42,11 @@ const GALLERY_PHOTOS = [
   { src: "/tour-plovdiv-old-town.webp", smallSrc: "/tour-plovdiv-old-town-640.webp", smallWidth: 640, width: 1200, height: 900 },
   { src: "/tour-seven-rila-lakes.webp", smallSrc: "/tour-seven-rila-lakes-640.webp", smallWidth: 640, width: 1200, height: 901 },
   { src: "/spa-pool-panorama.webp", smallSrc: "/spa-pool-panorama-640.webp", smallWidth: 640, width: 1600, height: 1200 },
+  { src: "/gallery-house.webp", smallSrc: "/gallery-house-640.webp", smallWidth: 640, width: 924, height: 1425 },
+  { src: "/gallery-rock.webp", smallSrc: "/gallery-rock-640.webp", smallWidth: 640, width: 924, height: 1636 },
+  { src: "/gallery-bridge.webp", smallSrc: "/gallery-bridge-640.webp", smallWidth: 640, width: 1152, height: 629 },
+  { src: "/gallery-chairlift.webp", smallSrc: "/gallery-chairlift-640.webp", smallWidth: 640, width: 1200, height: 1600 },
+  { src: "/gallery-lake.webp", smallSrc: "/gallery-lake-640.webp", smallWidth: 640, width: 1200, height: 900 },
 ];
 
 const LANGUAGE_ROUTES: Record<Language, string> = { he: "/", bg: "/bg/", en: "/en/" };
@@ -108,13 +118,18 @@ const content = {
     galleryKicker: "רגעים מבולגריה",
     galleryTitle: "גלריה",
     galleryIntro: "מקומות, נופים ורגעים שמחכים לכם בדרך.",
-    galleryLabels: ["בית הכנסת של סופיה", "סופיה מהר ויטושה", "העיר העתיקה של פלובדיב", "שבעת אגמי רילה", "ספא מול ההרים"],
+    galleryLabels: ["בית הכנסת של סופיה", "סופיה מהר ויטושה", "העיר העתיקה של פלובדיב", "שבעת אגמי רילה", "ספא מול ההרים", "בית קטן על האגם", "שביל מתחת לסלע", "גשר תלוי מעל האגם", "רכבל בין האורנים", "אגם בהרי רילה"],
     galleryPhotoAlts: [
       "חזית בית הכנסת של סופיה",
       "תצפית על סופיה מהר ויטושה",
       "רחוב מרוצף בעיר העתיקה של פלובדיב",
       "נוף אווירי של שבעת אגמי רילה",
       "בריכות ספא חיצוניות מול הרי בולגריה",
+      "בית קטן עם גג ירוק צף על אגם שקט",
+      "שביל עפר לצד סלע ענק מכוסה קיסוס",
+      "גשר תלוי מעל אגם שמשתקפים בו עצי הסתיו",
+      "רכבל בין עצי אורן גבוהים",
+      "אגם כחול בין פסגות הרי רילה",
     ],
     tourPhotoAlts: [
       "נוף של סופיה מהר ויטושה",
@@ -274,13 +289,18 @@ const content = {
     galleryKicker: "Моменти от България",
     galleryTitle: "Галерия",
     galleryIntro: "Места, гледки и моменти, които ви очакват по пътя.",
-    galleryLabels: ["Софийската синагога", "София от Витоша", "Старият Пловдив", "Седемте рилски езера", "СПА с планинска панорама"],
+    galleryLabels: ["Софийската синагога", "София от Витоша", "Старият Пловдив", "Седемте рилски езера", "СПА с планинска панорама", "Къщичка на езерото", "Пътека под скалата", "Висящ мост над езерото", "Седалков лифт сред боровете", "Езеро в Рила"],
     galleryPhotoAlts: [
       "Фасадата на Софийската синагога",
       "Панорама към София от Витоша",
       "Калдъръмена улица в Стария град на Пловдив",
       "Панорама към Седемте рилски езера",
       "Открити СПА басейни с планинска панорама",
+      "Малка къщичка със зелен покрив, плаваща върху тихо езеро",
+      "Пътека до огромна скала, обрасла с бръшлян",
+      "Висящ мост над езеро, в което се отразяват есенните гори",
+      "Седалков лифт между високи борове",
+      "Синьо езеро сред върховете на Рила",
     ],
     tourPhotoAlts: [
       "Панорама към София от Витоша",
@@ -400,13 +420,18 @@ const content = {
     galleryKicker: "Moments from Bulgaria",
     galleryTitle: "Gallery",
     galleryIntro: "Places, views and moments waiting for you along the way.",
-    galleryLabels: ["Sofia Synagogue", "Sofia from Vitosha", "Plovdiv Old Town", "Seven Rila Lakes", "Mountain-view spa"],
+    galleryLabels: ["Sofia Synagogue", "Sofia from Vitosha", "Plovdiv Old Town", "Seven Rila Lakes", "Mountain-view spa", "Little house on the lake", "Path under the rock", "Suspension bridge over the lake", "Chairlift through the pines", "A lake in Rila"],
     galleryPhotoAlts: [
       "The façade of Sofia Synagogue",
       "Panoramic view of Sofia from Vitosha Mountain",
       "Cobblestone street in Plovdiv Old Town",
       "Panoramic view of the Seven Rila Lakes",
       "Outdoor spa pools overlooking the Bulgarian mountains",
+      "A small green-roofed house floating on a quiet lake",
+      "A dirt path beside a huge ivy-covered rock",
+      "A suspension bridge over a lake mirroring the autumn forest",
+      "A chairlift between tall pine trees",
+      "A blue lake among the Rila peaks",
     ],
     tourPhotoAlts: [
       "Panoramic view of Sofia from Vitosha Mountain",
@@ -768,7 +793,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
                   height={photo.height}
                   loading="lazy"
                 />
-                <figcaption><span>0{index + 1}</span>{copy.galleryLabels[index]}</figcaption>
+                <figcaption><span>{String(index + 1).padStart(2, "0")}</span>{copy.galleryLabels[index]}</figcaption>
               </figure>
             ))}
           </div>
@@ -830,7 +855,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
         <div className="page-width">
           <div className="section-heading centered"><p className="eyebrow">{copy.processKicker}</p><h2><Words text={copy.processTitle} /></h2></div>
           <div className="steps-grid">
-            {copy.steps.map(([title, text], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}
+            {copy.steps.map(([title, text], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}
           </div>
         </div>
       </section>
