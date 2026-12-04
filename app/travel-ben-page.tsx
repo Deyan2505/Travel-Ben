@@ -9,6 +9,13 @@ type TransferType = "sofia" | "city";
 type Trip = "oneway" | "roundtrip";
 
 const PHONE = "359897932889";
+const HERO_STRIP = [
+  "/tour-seven-rila-lakes-640.webp",
+  "/tour-sofia-vitosha-640.webp",
+  "/sofia-synagogue-hero-960.webp",
+  "/tour-plovdiv-old-town-640.webp",
+  "/spa-pool-panorama-640.webp",
+];
 const TOUR_PHOTOS = [
   "/tour-sofia-vitosha.webp",
   "/tour-plovdiv-old-town.webp",
@@ -626,7 +633,9 @@ export default function TravelBenPage({ language }: { language: Language }) {
           <div className="trust-badges">
             {copy.badges.map((badge, index) => <span key={badge}><i aria-hidden="true">{["א", "⌂", "●", "↝"][index]}</i>{badge}</span>)}
           </div>
-          <a className="scroll-cue" href="#tours"><span>{copy.scroll}</span><b aria-hidden="true">↓</b></a>
+        </div>
+        <div className="hero-strip" aria-hidden="true">
+          {HERO_STRIP.map((src) => <img key={src} src={src} alt="" width="400" height="460" loading="eager" />)}
         </div>
         <a className="photo-credit" href="https://commons.wikimedia.org/wiki/File:Sofia_Center,_1000_Sofia,_Bulgaria_-_panoramio_(17).jpg" target="_blank" rel="noreferrer">{copy.photo}</a>
       </section>
