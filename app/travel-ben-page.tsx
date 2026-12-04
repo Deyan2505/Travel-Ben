@@ -545,6 +545,12 @@ const FAQ_EXTRA: Record<Language, { title: string; text: string; cta: string }> 
   en: { title: "Didn't see your question?", text: "Message me and I'll answer personally.", cta: "Ask me" },
 };
 
+const FOOTER_CTA: Record<Language, string> = {
+  he: "מוכנים לצאת לדרך? כתבו לי",
+  bg: "Готови ли сте за път? Пишете ми",
+  en: "Ready to go? Write to me",
+};
+
 export default function TravelBenPage({ language }: { language: Language }) {
   const [formStatus, setFormStatus] = useState<"idle" | "opened" | "blocked">("idle");
   const [service, setService] = useState<Service>("tour");
@@ -951,6 +957,11 @@ export default function TravelBenPage({ language }: { language: Language }) {
       </section>
 
       <footer>
+        <div className="page-width footer-cta">
+          <p className="footer-label">{FOOTER_CTA[language]}</p>
+          <a className="footer-mail" href="mailto:boianarie91@gmail.com" dir="ltr">boianarie91@gmail.com<span aria-hidden="true">↗</span></a>
+          <img className="footer-float" src="/tour-seven-rila-lakes-640.webp" alt="" width="640" height="480" loading="lazy" />
+        </div>
         <div className="page-width footer-inner">
           <a className="brand footer-brand" href="#top" aria-label={ui.home}>
             <img className="brand-logo" src="/travel-ben-logo.svg" width="330" height="96" alt="Travel Ben — Private Bulgaria" />
@@ -958,6 +969,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
           <p>{copy.footer}</p>
           <div><a href={`https://wa.me/${PHONE}`} target="_blank" rel="noreferrer">WhatsApp</a><a href="mailto:boianarie91@gmail.com">Email</a></div>
         </div>
+        <div className="footer-wordmark" aria-hidden="true">TRAVEL BEN</div>
       </footer>
 
       <a
