@@ -551,6 +551,8 @@ const FOOTER_CTA: Record<Language, string> = {
   en: "Ready to go? Write to me",
 };
 
+const REVIEW_SIZES = [[1100, 825], [900, 1125]];
+
 export default function TravelBenPage({ language }: { language: Language }) {
   const [formStatus, setFormStatus] = useState<"idle" | "opened" | "blocked">("idle");
   const [service, setService] = useState<Service>("tour");
@@ -841,8 +843,8 @@ export default function TravelBenPage({ language }: { language: Language }) {
           <div className="reviews-grid">
             {REVIEWS[language].items.map((quote, index) => (
               <figure className="review-card" key={index}>
-                <span className="review-mark" aria-hidden="true">“</span>
-                <blockquote>{quote}</blockquote>
+                <img src={`/reviews/review-${index + 1}.webp`} alt={quote} width={REVIEW_SIZES[index][0]} height={REVIEW_SIZES[index][1]} loading="lazy" />
+                {language !== "he" && <blockquote>{quote}</blockquote>}
                 <figcaption>{REVIEWS[language].from}</figcaption>
               </figure>
             ))}
