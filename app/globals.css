@@ -690,3 +690,11 @@ footer { position: relative; overflow: hidden; padding: clamp(70px, 9vw, 130px) 
   .tours-panel .tour-card:nth-child(3) { top: 116px; }
   .tours-panel .tour-card:nth-child(4) { top: 132px; }
 }
+
+/* price-strip CTA: bold gold pill, large and readable */
+.tours-panel .price-strip-cta { min-height: 60px; gap: 14px; padding: 0 12px 0 30px; border-radius: 999px; background: var(--gold); color: #10241f; font-size: 18px; font-weight: 700; letter-spacing: .1px; box-shadow: 0 10px 34px rgba(217,155,74,.38); transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+[dir="rtl"] .tours-panel .price-strip-cta { padding: 0 30px 0 12px; }
+.tours-panel .price-strip-cta span { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #10241f; color: var(--gold-light); font-size: 18px; transition: transform .25s ease; }
+.tours-panel .price-strip-cta:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(237,187,115,.5); }
+.tours-panel .price-strip-cta:hover span { transform: rotate(45deg); }
+@media (max-width: 720px) { .tours-panel .price-strip-cta { width: 100%; justify-content: space-between; } }
