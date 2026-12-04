@@ -645,6 +645,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
             <div><p className="eyebrow">{copy.toursKicker}</p><h2>{copy.toursTitle}</h2></div>
             <p>{copy.toursIntro}</p>
           </div>
+          <div className="tours-panel">
           <div className="tour-grid">
             {copy.tours.map((tour, index) => (
               <article className={`tour-card tour-${index + 1} tour-photo-card`} key={tour.title}>
@@ -679,6 +680,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
               ))}
             </ul>
             <p className="price-note">{copy.priceDetails}</p>
+          </div>
           </div>
         </div>
       </section>

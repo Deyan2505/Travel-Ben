@@ -478,3 +478,22 @@ footer { background: #091f1b; color: white; padding: 35px 0; }
   .hero-strip img:nth-child(1), .hero-strip img:nth-child(5) { display: block; }
   .hero-strip img { width: 34vw; }
 }
+
+/* ===== Safeer-style: light display headings across sections ===== */
+.section-heading h2, .guide-copy h2, .contact-copy h2, .car-copy h2 { font-family: "Heebo", Arial, sans-serif; font-weight: 300; letter-spacing: -1.8px; line-height: 1.05; }
+.section-heading h2 { font-size: clamp(44px, 5.6vw, 76px); }
+.eyebrow { letter-spacing: 1.6px; }
+
+/* ===== Tours: dark rounded panel ===== */
+.tours-panel { padding: 14px; border-radius: 34px; background: #0b1f1a; box-shadow: 0 30px 80px rgba(11,31,26,.16); }
+.tours-panel .tour-grid { gap: 12px; }
+.tours-panel .tour-card { border-radius: 24px; min-height: 420px; }
+.tours-panel .tour-card h3 { font-family: "Heebo", Arial, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: -.4px; }
+.tours-panel .tour-card-photo { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.tours-panel .tour-card:hover .tour-card-photo { transform: scale(1.06); }
+.tours-panel .tour-card:hover { transform: translateY(-4px); box-shadow: none; }
+.tours-panel .price-strip { margin-top: 12px; border-radius: 24px; background: #12342d; padding: 32px 34px; }
+.tours-panel .price-strip-heading h3 { font-family: "Heebo", Arial, sans-serif; font-weight: 400; font-size: 26px; }
+.tours-panel .price-tiers strong { font-family: "Heebo", Arial, sans-serif; font-weight: 500; }
+.tours-panel .price-strip-cta { background: #fff; color: var(--forest); border-radius: 999px; padding: 0 20px; }
+@media (max-width: 980px) { .tours-panel { padding: 10px; border-radius: 26px; } .tours-panel .tour-card { min-height: 340px; } }
