@@ -655,3 +655,46 @@ footer { position: relative; overflow: hidden; padding: clamp(70px, 9vw, 130px) 
 :root[data-theme="light"] .review-card blockquote { color: var(--ink); }
 :root[data-theme="light"] .review-card figcaption { color: var(--muted); }
 .theme-toggle { display: grid; }
+
+/* ===== Safeer extras: explore strip, notched nav, stacking tour cards ===== */
+.explore-section { padding-block: 96px; }
+.explore-heading { text-align: center; margin: 0 auto 48px; max-width: 760px; }
+.explore-heading h2 { font-size: clamp(36px, 4.4vw, 56px); }
+.explore-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: center; }
+.explore-card { position: relative; display: block; overflow: hidden; border-radius: 18px; aspect-ratio: 3 / 4; background: #112a25; color: #fff; isolation: isolate; }
+.explore-card:nth-child(2), .explore-card:nth-child(3) { aspect-ratio: 3 / 4.4; }
+.explore-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.explore-card:hover img { transform: scale(1.06); }
+.explore-card::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(7,28,24,0) 52%, rgba(7,28,24,.82) 100%); pointer-events: none; }
+.explore-label { position: absolute; z-index: 2; inset-inline: 18px 72px; bottom: 18px; font-size: 20px; line-height: 1.2; font-weight: 400; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+.explore-arrow { position: absolute; z-index: 2; inset-inline-end: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0d2c27; font-size: 18px; transition: transform .25s ease; }
+.explore-card:hover .explore-arrow { transform: rotate(45deg); }
+@media (max-width: 980px) { .explore-strip { grid-template-columns: 1fr 1fr; } .explore-card:nth-child(n) { aspect-ratio: 3 / 4; } }
+@media (max-width: 520px) { .explore-label { font-size: 17px; inset-inline: 14px 62px; } .explore-arrow { width: 38px; height: 38px; inset-inline-end: 10px; bottom: 10px; } }
+
+/* notched navigation: logo sits in a dark tab hanging from the bar (wide screens) */
+@media (min-width: 1180px) {
+  .topbar { grid-template-columns: 1fr 232px 1fr; }
+  .topbar .main-nav { grid-column: 1; grid-row: 1; justify-content: space-evenly; gap: 14px; padding-inline-end: 24px; }
+  .topbar .brand { grid-column: 2; grid-row: 1; justify-self: center; align-self: start; width: 232px; height: 84px; margin-top: -0px; justify-content: center; background: #0d2c27; clip-path: polygon(0 0, 100% 0, 96% 55%, 93% 88%, 87% 100%, 13% 100%, 7% 88%, 4% 55%); }
+  .topbar .header-actions { grid-column: 3; grid-row: 1; }
+  .topbar .brand-logo { width: 150px; margin-top: -8px; }
+}
+@media (min-width: 1180px) and (max-width: 1300px) { .topbar .main-nav a { font-size: 14px; } .topbar .main-nav { padding-inline-end: 8px; gap: 8px; } }
+
+/* tour cards stack as you scroll (single-column layouts) */
+@media (max-width: 720px) {
+  .tours-panel .tour-grid { display: block; }
+  .tours-panel .tour-card { position: sticky; top: 84px; margin-bottom: 16px; min-height: 420px; transform-origin: 50% 0; }
+  .tours-panel .tour-card:nth-child(2) { top: 100px; }
+  .tours-panel .tour-card:nth-child(3) { top: 116px; }
+  .tours-panel .tour-card:nth-child(4) { top: 132px; }
+}
+
+/* price-strip CTA: bold gold pill, large and readable */
+.tours-panel .price-strip-cta { min-height: 60px; gap: 14px; padding: 0 12px 0 30px; border-radius: 999px; background: var(--gold); color: #10241f; font-size: 18px; font-weight: 700; letter-spacing: .1px; box-shadow: 0 10px 34px rgba(217,155,74,.38); transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+[dir="rtl"] .tours-panel .price-strip-cta { padding: 0 30px 0 12px; }
+.tours-panel .price-strip-cta span { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #10241f; color: var(--gold-light); font-size: 18px; transition: transform .25s ease; }
+.tours-panel .price-strip-cta:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(237,187,115,.5); }
+.tours-panel .price-strip-cta:hover span { transform: rotate(45deg); }
+@media (max-width: 720px) { .tours-panel .price-strip-cta { width: 100%; justify-content: space-between; } }
