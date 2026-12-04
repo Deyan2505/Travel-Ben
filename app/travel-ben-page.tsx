@@ -599,8 +599,8 @@ export default function TravelBenPage({ language }: { language: Language }) {
   }
 
   useEffect(() => {
-    const activeTheme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    setTheme(activeTheme);
+    document.documentElement.dataset.theme = "dark";
+    setTheme("dark");
   }, []);
 
   function toggleTheme() {
