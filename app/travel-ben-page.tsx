@@ -756,28 +756,40 @@ export default function TravelBenPage({ language }: { language: Language }) {
       </section>
 
       <section className="about-section" id="about">
-        <div className="page-width about-grid">
-          <div className="guide-visual">
+        <div className="page-width about-top">
+          <p className="eyebrow">({copy.aboutKicker})</p>
+          <h2><Words text={copy.aboutTitle} /></h2>
+        </div>
+        <div className="page-width about-body">
+          <ul className="about-stats">
+            {copy.facts.slice(0, 3).map(([value, label]) => <li key={value}><strong>{value}</strong><span>{label}</span></li>)}
+          </ul>
+          <div className="about-photos">
             <img
-              className="guide-photo"
+              className="about-photo"
               src="/boyan-arie.webp"
               srcSet="/boyan-arie-700.webp 700w, /boyan-arie.webp 1400w"
-              sizes="(max-width: 980px) calc(100vw - 48px), 430px"
+              sizes="(max-width: 980px) 46vw, 300px"
               alt={copy.guidePhotoAlt}
               width="1400"
               height="1400"
               loading="lazy"
             />
-            <div className="route-line"><span>SOFIA</span><i /><span>120 KM</span></div>
+            <img
+              className="about-photo"
+              src="/tour-seven-rila-lakes.webp"
+              srcSet="/tour-seven-rila-lakes-640.webp 640w, /tour-seven-rila-lakes.webp 1200w"
+              sizes="(max-width: 980px) 46vw, 300px"
+              alt=""
+              width="1200"
+              height="901"
+              loading="lazy"
+            />
           </div>
-          <div className="guide-copy">
-            <p className="eyebrow light">{copy.aboutKicker}</p>
-            <h2><Words text={copy.aboutTitle} /></h2>
+          <div className="about-text">
             <p className="large-copy">{copy.aboutText}</p>
             <blockquote>“{copy.aboutQuote}”</blockquote>
-            <div className="fact-grid">
-              {copy.facts.map(([value, label]) => <div key={value}><strong>{value}</strong><span>{label}</span></div>)}
-            </div>
+            <a className="button button-dark" href="#contact">{copy.contact}<span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>

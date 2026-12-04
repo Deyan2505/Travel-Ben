@@ -18,10 +18,10 @@ export function Words({ text }: { text: string }) {
 }
 
 const SLIDE = [
-  ".section-heading", ".about-grid > *", ".car-card > *", ".faq-title", ".contact-copy", ".inquiry-form", ".footer-inner",
+  ".section-heading", ".about-top > *", ".about-stats > *", ".about-text > *", ".car-card > *", ".faq-title", ".contact-copy", ".inquiry-form", ".footer-inner",
 ];
 const STAGGER = [
-  ".tour-card", ".transfer-card", ".gallery-grid > *", ".steps-grid > *", ".faq-list > *", ".price-strip", ".fact-grid > *", ".guide-visual",
+  ".tour-card", ".transfer-card", ".gallery-grid > *", ".steps-grid > *", ".faq-list > *", ".price-strip", ".fact-grid > *", ".about-photos > *",
 ];
 
 /** Scroll-in animations for the whole page. Content stays visible without JS. */
