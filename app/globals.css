@@ -557,3 +557,10 @@ footer { background: #091f1b; color: white; padding: 35px 0; }
     .tours-panel .tour-card:hover .tour-card-photo { animation: none; transform: scale(1.08); }
   }
 }
+
+/* Always dark: readable CTA and larger eyebrow */
+.button-dark { background: #eef2ea; color: #0f2620; font-weight: 700; }
+.button-dark:hover { background: var(--gold); color: #162721; }
+.about-top .eyebrow { font-size: 17px; color: rgba(255,255,255,.72); }
+.about-top h2 { font-size: clamp(44px, 6.4vw, 92px); }
+.theme-toggle { display: none; }

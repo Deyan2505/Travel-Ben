@@ -1,11 +1,10 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
 import HeroStrip from "./hero-strip";
 import Motion, { Words } from "./motion";
 
 export type Language = "he" | "bg" | "en";
-type Theme = "light" | "dark";
 type Service = "tour" | "transfer";
 type TransferType = "sofia" | "city";
 type Trip = "oneway" | "roundtrip";
@@ -510,7 +509,6 @@ const content = {
 };
 
 export default function TravelBenPage({ language }: { language: Language }) {
-  const [theme, setTheme] = useState<Theme>("light");
   const [formStatus, setFormStatus] = useState<"idle" | "opened" | "blocked">("idle");
   const [service, setService] = useState<Service>("tour");
   const [transferType, setTransferType] = useState<TransferType>("sofia");
@@ -526,18 +524,6 @@ export default function TravelBenPage({ language }: { language: Language }) {
   function pickTransfer(type: TransferType) {
     setService("transfer");
     setTransferType(type);
-  }
-
-  useEffect(() => {
-    const activeTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-    setTheme(activeTheme);
-  }, []);
-
-  function toggleTheme() {
-    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem("travel-ben-theme", nextTheme);
-    setTheme(nextTheme);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -588,17 +574,6 @@ export default function TravelBenPage({ language }: { language: Language }) {
           {copy.nav.map((item, index) => <a key={item} href={copy.navLinks[index]}>{item}</a>)}
         </nav>
         <div className="header-actions">
-          <button
-            className="theme-toggle"
-            type="button"
-            data-theme={theme}
-            onClick={toggleTheme}
-            aria-pressed={theme === "dark"}
-            aria-label={theme === "dark" ? ui.light : ui.dark}
-            title={theme === "dark" ? ui.light : ui.dark}
-          >
-            <span className="theme-glyph" aria-hidden="true" />
-          </button>
           <nav className="language-switch" aria-label={ui.languages}>
             {(["he", "bg", "en"] as Language[]).map((lang) => (
               <a key={lang} href={LANGUAGE_ROUTES[lang]} hrefLang={lang} lang={lang} className={language === lang ? "active" : ""} aria-current={language === lang ? "page" : undefined}>
