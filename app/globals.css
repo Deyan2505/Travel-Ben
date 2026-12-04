@@ -564,3 +564,13 @@ footer { background: #091f1b; color: white; padding: 35px 0; }
 .about-top .eyebrow { font-size: 17px; color: rgba(255,255,255,.72); }
 .about-top h2 { font-size: clamp(44px, 6.4vw, 92px); }
 .theme-toggle { display: none; }
+
+/* Reviews */
+.reviews-section { background: transparent; }
+.reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 40px; }
+.review-card { margin: 0; position: relative; padding: 44px 40px 36px; border-radius: 28px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); display: flex; flex-direction: column; gap: 28px; transition: transform .4s cubic-bezier(.2,.7,.2,1), background .3s; }
+.review-card:hover { transform: translateY(-6px); background: rgba(255,255,255,.1); }
+.review-mark { font-family: Georgia, serif; font-size: 90px; line-height: .6; color: var(--gold); }
+.review-card blockquote { margin: 0; font-family: "Heebo", Arial, sans-serif; font-weight: 300; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.35; color: #fff; }
+.review-card figcaption { margin-top: auto; font-size: 14px; color: rgba(255,255,255,.65); }
+@media (max-width: 800px) { .reviews-grid { grid-template-columns: 1fr; } .review-card { padding: 32px 26px; } }

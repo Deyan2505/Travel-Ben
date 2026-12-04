@@ -508,6 +508,37 @@ const content = {
   },
 };
 
+
+const REVIEWS: Record<Language, { kicker: string; title: string; from: string; items: string[] }> = {
+  he: {
+    kicker: "מה אומרים המטיילים",
+    title: "מטיילים שחזרו מרוצים.",
+    from: "מטיילים מישראל",
+    items: [
+      "שירות מושלם, אווירה נעימה וטיול מעלף. מומלץ בחום !!!",
+      "לבן היקר, תודה רבה על הדאגה, הליווי והיחס החם לאורך כל הדרך. בזכותך כל רגע היה נעים, מסודר ומהנה. מכל החברים – מעריכים אותך מאוד!",
+    ],
+  },
+  bg: {
+    kicker: "Какво казват пътниците",
+    title: "Туристи, които се върнаха доволни.",
+    from: "Туристи от Израел",
+    items: [
+      "Перфектно обслужване, приятна атмосфера и страхотна екскурзия. Горещо препоръчвам!!!",
+      "Скъпи Бен, благодарим ти много за грижата, придружаването и топлото отношение през целия път. Благодарение на теб всеки момент беше приятен, подреден и забавен. От всички приятели — ценим те много!",
+    ],
+  },
+  en: {
+    kicker: "What travelers say",
+    title: "Travelers who came back happy.",
+    from: "Travelers from Israel",
+    items: [
+      "Perfect service, a pleasant atmosphere and an amazing trip. Highly recommended!!!",
+      "Dear Ben, thank you so much for the care, the company and the warm attitude all along the way. Thanks to you every moment was pleasant, well organized and enjoyable. From all the friends — we appreciate you very much!",
+    ],
+  },
+};
+
 export default function TravelBenPage({ language }: { language: Language }) {
   const [formStatus, setFormStatus] = useState<"idle" | "opened" | "blocked">("idle");
   const [service, setService] = useState<Service>("tour");
@@ -782,6 +813,23 @@ export default function TravelBenPage({ language }: { language: Language }) {
           <div className="section-heading centered"><p className="eyebrow">{copy.processKicker}</p><h2><Words text={copy.processTitle} /></h2></div>
           <div className="steps-grid">
             {copy.steps.map(([title, text], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section reviews-section" id="reviews">
+        <div className="page-width">
+          <div className="section-heading">
+            <div><p className="eyebrow">{REVIEWS[language].kicker}</p><h2><Words text={REVIEWS[language].title} /></h2></div>
+          </div>
+          <div className="reviews-grid">
+            {REVIEWS[language].items.map((quote, index) => (
+              <figure className="review-card" key={index}>
+                <span className="review-mark" aria-hidden="true">“</span>
+                <blockquote>{quote}</blockquote>
+                <figcaption>{REVIEWS[language].from}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
