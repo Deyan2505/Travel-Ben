@@ -539,6 +539,12 @@ const REVIEWS: Record<Language, { kicker: string; title: string; from: string; i
   },
 };
 
+const FAQ_EXTRA: Record<Language, { title: string; text: string; cta: string }> = {
+  he: { title: "לא מצאתם את השאלה?", text: "כתבו לי ואענה אישית.", cta: "שאלו אותי" },
+  bg: { title: "Не видяхте въпроса си?", text: "Пишете ми и ще отговоря лично.", cta: "Попитайте ме" },
+  en: { title: "Didn't see your question?", text: "Message me and I'll answer personally.", cta: "Ask me" },
+};
+
 export default function TravelBenPage({ language }: { language: Language }) {
   const [formStatus, setFormStatus] = useState<"idle" | "opened" | "blocked">("idle");
   const [service, setService] = useState<Service>("tour");
@@ -758,6 +764,10 @@ export default function TravelBenPage({ language }: { language: Language }) {
               </figure>
             ))}
           </div>
+          <figure className="gallery-wide">
+            <img src={GALLERY_PHOTOS[3].src} alt={copy.galleryPhotoAlts[3]} width={GALLERY_PHOTOS[3].width} height={GALLERY_PHOTOS[3].height} loading="lazy" />
+            <blockquote>“{copy.aboutQuote}”</blockquote>
+          </figure>
         </div>
       </section>
 
@@ -836,7 +846,18 @@ export default function TravelBenPage({ language }: { language: Language }) {
 
       <section className="section faq-section" id="faq">
         <div className="page-width faq-grid">
-          <div className="faq-title"><p className="eyebrow">{copy.faqKicker}</p><h2><Words text={copy.faqTitle} /></h2><div className="faq-compass">✣</div></div>
+          <div className="faq-title">
+            <p className="eyebrow">{copy.faqKicker}</p>
+            <h2><Words text={copy.faqTitle} /></h2>
+            <div className="faq-visual">
+              <img src={GALLERY_PHOTOS[2].src} alt={copy.galleryPhotoAlts[2]} width={GALLERY_PHOTOS[2].width} height={GALLERY_PHOTOS[2].height} loading="lazy" />
+              <div className="faq-ask">
+                <strong>{FAQ_EXTRA[language].title}</strong>
+                <span>{FAQ_EXTRA[language].text}</span>
+                <a className="button button-dark" href="#contact">{FAQ_EXTRA[language].cta}<span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
           <div className="faq-list">
             {copy.faqs.map(([question, answer], index) => (
               <details key={question} open={index === 0}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>
