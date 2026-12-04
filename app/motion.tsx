@@ -21,7 +21,7 @@ const SLIDE = [
   ".section-heading", ".about-top > *", ".about-stats > *", ".about-text > *", ".car-card > *", ".faq-title", ".contact-copy", ".inquiry-form", ".footer-cta",
 ];
 const STAGGER = [
-  ".tour-card", ".transfer-card", ".gallery-grid > *", ".steps-grid > *", ".faq-list > *", ".price-strip", ".gallery-wide", ".faq-visual", ".review-card", ".fact-grid > *", ".about-photos > *",
+  ".tour-card", ".explore-card", ".transfer-card", ".gallery-grid > *", ".steps-grid > *", ".faq-list > *", ".price-strip", ".gallery-wide", ".faq-visual", ".review-card", ".fact-grid > *", ".about-photos > *",
 ];
 
 /** Scroll-in animations for the whole page. Content stays visible without JS. */

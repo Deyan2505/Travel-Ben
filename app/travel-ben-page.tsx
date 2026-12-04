@@ -50,6 +50,8 @@ const GALLERY_PHOTOS = [
   { src: "/gallery-lake.webp", smallSrc: "/gallery-lake-640.webp", smallWidth: 640, width: 1200, height: 900 },
 ];
 
+const EXPLORE_PICKS = [0, 8, 5, 9];
+
 const LANGUAGE_ROUTES: Record<Language, string> = { he: "/", bg: "/bg/", en: "/en/" };
 
 const uiText = {
@@ -119,6 +121,8 @@ const content = {
     galleryKicker: "רגעים מבולגריה",
     galleryTitle: "גלריה",
     galleryIntro: "מקומות, נופים ורגעים שמחכים לכם בדרך.",
+    exploreKicker: "גלו עוד",
+    exploreTitle: "נופים שכדאי לעצור בהם",
     galleryLabels: ["בית הכנסת של סופיה", "סופיה מהר ויטושה", "העיר העתיקה של פלובדיב", "שבעת אגמי רילה", "ספא מול ההרים", "בית קטן על האגם", "שביל מתחת לסלע", "גשר תלוי מעל האגם", "רכבל בין האורנים", "אגם בהרי רילה"],
     galleryPhotoAlts: [
       "חזית בית הכנסת של סופיה",
@@ -290,6 +294,8 @@ const content = {
     galleryKicker: "Моменти от България",
     galleryTitle: "Галерия",
     galleryIntro: "Места, гледки и моменти, които ви очакват по пътя.",
+    exploreKicker: "Открийте още",
+    exploreTitle: "Гледки, пред които си струва да спрем",
     galleryLabels: ["Софийската синагога", "София от Витоша", "Старият Пловдив", "Седемте рилски езера", "СПА с планинска панорама", "Къщичка на езерото", "Пътека под скалата", "Висящ мост над езерото", "Седалков лифт сред боровете", "Езеро в Рила"],
     galleryPhotoAlts: [
       "Фасадата на Софийската синагога",
@@ -421,6 +427,8 @@ const content = {
     galleryKicker: "Moments from Bulgaria",
     galleryTitle: "Gallery",
     galleryIntro: "Places, views and moments waiting for you along the way.",
+    exploreKicker: "Explore more",
+    exploreTitle: "Scenic stops worth the detour",
     galleryLabels: ["Sofia Synagogue", "Sofia from Vitosha", "Plovdiv Old Town", "Seven Rila Lakes", "Mountain-view spa", "Little house on the lake", "Path under the rock", "Suspension bridge over the lake", "Chairlift through the pines", "A lake in Rila"],
     galleryPhotoAlts: [
       "The façade of Sofia Synagogue",
@@ -752,6 +760,35 @@ export default function TravelBenPage({ language }: { language: Language }) {
             </ul>
             <p className="price-note">{copy.priceDetails}</p>
           </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section explore-section" id="explore">
+        <div className="page-width">
+          <div className="section-heading explore-heading">
+            <p className="eyebrow">{copy.exploreKicker}</p>
+            <h2><Words text={copy.exploreTitle} /></h2>
+          </div>
+          <div className="explore-strip">
+            {EXPLORE_PICKS.map((photoIndex, i) => {
+              const photo = GALLERY_PHOTOS[photoIndex];
+              return (
+                <a className={`explore-card explore-${i + 1}`} href="#contact" key={photo.src}>
+                  <img
+                    src={photo.src}
+                    srcSet={`${photo.smallSrc} ${photo.smallWidth}w, ${photo.src} ${photo.width}w`}
+                    sizes="(max-width: 720px) calc(100vw - 48px), 300px"
+                    alt={copy.galleryPhotoAlts[photoIndex]}
+                    width={photo.width}
+                    height={photo.height}
+                    loading="lazy"
+                  />
+                  <span className="explore-label">{copy.galleryLabels[photoIndex]}</span>
+                  <span className="explore-arrow" aria-hidden="true">↗</span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
