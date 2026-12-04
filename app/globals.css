@@ -468,3 +468,13 @@ footer { background: #091f1b; color: white; padding: 35px 0; }
   .language-switch a { width: 34px; height: 34px; font-size: 11px; }
   .hero-content { margin-top: 112px; }
 }
+
+/* Interactive 3D strip: cards are positioned by JS (hero-strip.tsx) */
+.hero-strip { display: block; position: relative; height: clamp(150px, 24vh, 250px); margin-top: auto; margin-bottom: 22px; padding: 0; gap: 0; perspective: 1100px; perspective-origin: 50% 40%; cursor: grab; touch-action: pan-y; user-select: none; overflow: visible; }
+.hero-strip.is-dragging { cursor: grabbing; }
+.hero-strip img { position: absolute; top: 0; inset-inline-start: 50%; margin-inline-start: 0; width: clamp(110px, 13vw, 190px); height: 100%; aspect-ratio: auto; max-height: none; object-fit: cover; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.3); will-change: transform; transform-style: preserve-3d; }
+.hero-strip img:nth-child(n) { transform: none; opacity: 1; }
+@media (max-width: 900px) {
+  .hero-strip img:nth-child(1), .hero-strip img:nth-child(5) { display: block; }
+  .hero-strip img { width: 34vw; }
+}

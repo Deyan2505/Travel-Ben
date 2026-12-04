@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import HeroStrip from "./hero-strip";
 
 export type Language = "he" | "bg" | "en";
 type Theme = "light" | "dark";
@@ -634,9 +635,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
             {copy.badges.map((badge, index) => <span key={badge}><i aria-hidden="true">{["א", "⌂", "●", "↝"][index]}</i>{badge}</span>)}
           </div>
         </div>
-        <div className="hero-strip" aria-hidden="true">
-          {HERO_STRIP.map((src) => <img key={src} src={src} alt="" width="400" height="460" loading="eager" />)}
-        </div>
+        <HeroStrip images={HERO_STRIP} />
         <a className="photo-credit" href="https://commons.wikimedia.org/wiki/File:Sofia_Center,_1000_Sofia,_Bulgaria_-_panoramio_(17).jpg" target="_blank" rel="noreferrer">{copy.photo}</a>
       </section>
 
