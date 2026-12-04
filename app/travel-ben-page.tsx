@@ -1,14 +1,27 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useState } from "react";
+import HeroStrip from "./hero-strip";
+import Motion, { Words } from "./motion";
 
 export type Language = "he" | "bg" | "en";
-type Theme = "light" | "dark";
 type Service = "tour" | "transfer";
 type TransferType = "sofia" | "city";
 type Trip = "oneway" | "roundtrip";
 
 const PHONE = "359897932889";
+const HERO_STRIP = [
+  "/tour-seven-rila-lakes-640.webp",
+  "/tour-sofia-vitosha-640.webp",
+  "/sofia-synagogue-hero-960.webp",
+  "/tour-plovdiv-old-town-640.webp",
+  "/spa-pool-panorama-640.webp",
+  "/gallery-bridge-640.webp",
+  "/gallery-house-640.webp",
+  "/gallery-lake-640.webp",
+  "/gallery-chairlift-640.webp",
+  "/gallery-rock-640.webp",
+];
 const TOUR_PHOTOS = [
   "/tour-sofia-vitosha.webp",
   "/tour-plovdiv-old-town.webp",
@@ -29,6 +42,11 @@ const GALLERY_PHOTOS = [
   { src: "/tour-plovdiv-old-town.webp", smallSrc: "/tour-plovdiv-old-town-640.webp", smallWidth: 640, width: 1200, height: 900 },
   { src: "/tour-seven-rila-lakes.webp", smallSrc: "/tour-seven-rila-lakes-640.webp", smallWidth: 640, width: 1200, height: 901 },
   { src: "/spa-pool-panorama.webp", smallSrc: "/spa-pool-panorama-640.webp", smallWidth: 640, width: 1600, height: 1200 },
+  { src: "/gallery-house.webp", smallSrc: "/gallery-house-640.webp", smallWidth: 640, width: 924, height: 1425 },
+  { src: "/gallery-rock.webp", smallSrc: "/gallery-rock-640.webp", smallWidth: 640, width: 924, height: 1636 },
+  { src: "/gallery-bridge.webp", smallSrc: "/gallery-bridge-640.webp", smallWidth: 640, width: 1152, height: 629 },
+  { src: "/gallery-chairlift.webp", smallSrc: "/gallery-chairlift-640.webp", smallWidth: 640, width: 1200, height: 1600 },
+  { src: "/gallery-lake.webp", smallSrc: "/gallery-lake-640.webp", smallWidth: 640, width: 1200, height: 900 },
 ];
 
 const LANGUAGE_ROUTES: Record<Language, string> = { he: "/", bg: "/bg/", en: "/en/" };
@@ -100,13 +118,18 @@ const content = {
     galleryKicker: "רגעים מבולגריה",
     galleryTitle: "גלריה",
     galleryIntro: "מקומות, נופים ורגעים שמחכים לכם בדרך.",
-    galleryLabels: ["בית הכנסת של סופיה", "סופיה מהר ויטושה", "העיר העתיקה של פלובדיב", "שבעת אגמי רילה", "ספא מול ההרים"],
+    galleryLabels: ["בית הכנסת של סופיה", "סופיה מהר ויטושה", "העיר העתיקה של פלובדיב", "שבעת אגמי רילה", "ספא מול ההרים", "בית קטן על האגם", "שביל מתחת לסלע", "גשר תלוי מעל האגם", "רכבל בין האורנים", "אגם בהרי רילה"],
     galleryPhotoAlts: [
       "חזית בית הכנסת של סופיה",
       "תצפית על סופיה מהר ויטושה",
       "רחוב מרוצף בעיר העתיקה של פלובדיב",
       "נוף אווירי של שבעת אגמי רילה",
       "בריכות ספא חיצוניות מול הרי בולגריה",
+      "בית קטן עם גג ירוק צף על אגם שקט",
+      "שביל עפר לצד סלע ענק מכוסה קיסוס",
+      "גשר תלוי מעל אגם שמשתקפים בו עצי הסתיו",
+      "רכבל בין עצי אורן גבוהים",
+      "אגם כחול בין פסגות הרי רילה",
     ],
     tourPhotoAlts: [
       "נוף של סופיה מהר ויטושה",
@@ -266,13 +289,18 @@ const content = {
     galleryKicker: "Моменти от България",
     galleryTitle: "Галерия",
     galleryIntro: "Места, гледки и моменти, които ви очакват по пътя.",
-    galleryLabels: ["Софийската синагога", "София от Витоша", "Старият Пловдив", "Седемте рилски езера", "СПА с планинска панорама"],
+    galleryLabels: ["Софийската синагога", "София от Витоша", "Старият Пловдив", "Седемте рилски езера", "СПА с планинска панорама", "Къщичка на езерото", "Пътека под скалата", "Висящ мост над езерото", "Седалков лифт сред боровете", "Езеро в Рила"],
     galleryPhotoAlts: [
       "Фасадата на Софийската синагога",
       "Панорама към София от Витоша",
       "Калдъръмена улица в Стария град на Пловдив",
       "Панорама към Седемте рилски езера",
       "Открити СПА басейни с планинска панорама",
+      "Малка къщичка със зелен покрив, плаваща върху тихо езеро",
+      "Пътека до огромна скала, обрасла с бръшлян",
+      "Висящ мост над езеро, в което се отразяват есенните гори",
+      "Седалков лифт между високи борове",
+      "Синьо езеро сред върховете на Рила",
     ],
     tourPhotoAlts: [
       "Панорама към София от Витоша",
@@ -392,13 +420,18 @@ const content = {
     galleryKicker: "Moments from Bulgaria",
     galleryTitle: "Gallery",
     galleryIntro: "Places, views and moments waiting for you along the way.",
-    galleryLabels: ["Sofia Synagogue", "Sofia from Vitosha", "Plovdiv Old Town", "Seven Rila Lakes", "Mountain-view spa"],
+    galleryLabels: ["Sofia Synagogue", "Sofia from Vitosha", "Plovdiv Old Town", "Seven Rila Lakes", "Mountain-view spa", "Little house on the lake", "Path under the rock", "Suspension bridge over the lake", "Chairlift through the pines", "A lake in Rila"],
     galleryPhotoAlts: [
       "The façade of Sofia Synagogue",
       "Panoramic view of Sofia from Vitosha Mountain",
       "Cobblestone street in Plovdiv Old Town",
       "Panoramic view of the Seven Rila Lakes",
       "Outdoor spa pools overlooking the Bulgarian mountains",
+      "A small green-roofed house floating on a quiet lake",
+      "A dirt path beside a huge ivy-covered rock",
+      "A suspension bridge over a lake mirroring the autumn forest",
+      "A chairlift between tall pine trees",
+      "A blue lake among the Rila peaks",
     ],
     tourPhotoAlts: [
       "Panoramic view of Sofia from Vitosha Mountain",
@@ -500,8 +533,52 @@ const content = {
   },
 };
 
+
+const REVIEWS: Record<Language, { kicker: string; title: string; from: string; items: string[] }> = {
+  he: {
+    kicker: "מה אומרים המטיילים",
+    title: "מטיילים שחזרו מרוצים.",
+    from: "מטיילים מישראל",
+    items: [
+      "שירות מושלם, אווירה נעימה וטיול מעלף. מומלץ בחום !!!",
+      "לבן היקר, תודה רבה על הדאגה, הליווי והיחס החם לאורך כל הדרך. בזכותך כל רגע היה נעים, מסודר ומהנה. מכל החברים – מעריכים אותך מאוד!",
+    ],
+  },
+  bg: {
+    kicker: "Какво казват пътниците",
+    title: "Туристи, които се върнаха доволни.",
+    from: "Туристи от Израел",
+    items: [
+      "Перфектно обслужване, приятна атмосфера и страхотна екскурзия. Горещо препоръчвам!!!",
+      "Скъпи Бен, благодарим ти много за грижата, придружаването и топлото отношение през целия път. Благодарение на теб всеки момент беше приятен, подреден и забавен. От всички приятели — ценим те много!",
+    ],
+  },
+  en: {
+    kicker: "What travelers say",
+    title: "Travelers who came back happy.",
+    from: "Travelers from Israel",
+    items: [
+      "Perfect service, a pleasant atmosphere and an amazing trip. Highly recommended!!!",
+      "Dear Ben, thank you so much for the care, the company and the warm attitude all along the way. Thanks to you every moment was pleasant, well organized and enjoyable. From all the friends — we appreciate you very much!",
+    ],
+  },
+};
+
+const FAQ_EXTRA: Record<Language, { title: string; text: string; cta: string }> = {
+  he: { title: "לא מצאתם את השאלה?", text: "כתבו לי ואענה אישית.", cta: "שאלו אותי" },
+  bg: { title: "Не видяхте въпроса си?", text: "Пишете ми и ще отговоря лично.", cta: "Попитайте ме" },
+  en: { title: "Didn't see your question?", text: "Message me and I'll answer personally.", cta: "Ask me" },
+};
+
+const FOOTER_CTA: Record<Language, string> = {
+  he: "מוכנים לצאת לדרך? כתבו לי",
+  bg: "Готови ли сте за път? Пишете ми",
+  en: "Ready to go? Write to me",
+};
+
+const REVIEW_SIZES = [[1100, 825], [900, 1125]];
+
 export default function TravelBenPage({ language }: { language: Language }) {
-  const [theme, setTheme] = useState<Theme>("light");
   const [formStatus, setFormStatus] = useState<"idle" | "opened" | "blocked">("idle");
   const [service, setService] = useState<Service>("tour");
   const [transferType, setTransferType] = useState<TransferType>("sofia");
@@ -517,18 +594,6 @@ export default function TravelBenPage({ language }: { language: Language }) {
   function pickTransfer(type: TransferType) {
     setService("transfer");
     setTransferType(type);
-  }
-
-  useEffect(() => {
-    const activeTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-    setTheme(activeTheme);
-  }, []);
-
-  function toggleTheme() {
-    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem("travel-ben-theme", nextTheme);
-    setTheme(nextTheme);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -570,6 +635,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
     <>
     <a className="skip-link" href="#main-content">{ui.skip}</a>
     <main className="site-shell" dir={copy.dir} id="main-content">
+      <Motion />
       <header className="topbar">
         <a className="brand" href="#top" aria-label={ui.home}>
           <img className="brand-logo" src="/travel-ben-logo.svg" width="330" height="96" alt="Travel Ben — Private Bulgaria" />
@@ -578,17 +644,6 @@ export default function TravelBenPage({ language }: { language: Language }) {
           {copy.nav.map((item, index) => <a key={item} href={copy.navLinks[index]}>{item}</a>)}
         </nav>
         <div className="header-actions">
-          <button
-            className="theme-toggle"
-            type="button"
-            data-theme={theme}
-            onClick={toggleTheme}
-            aria-pressed={theme === "dark"}
-            aria-label={theme === "dark" ? ui.light : ui.dark}
-            title={theme === "dark" ? ui.light : ui.dark}
-          >
-            <span className="theme-glyph" aria-hidden="true" />
-          </button>
           <nav className="language-switch" aria-label={ui.languages}>
             {(["he", "bg", "en"] as Language[]).map((lang) => (
               <a key={lang} href={LANGUAGE_ROUTES[lang]} hrefLang={lang} lang={lang} className={language === lang ? "active" : ""} aria-current={language === lang ? "page" : undefined}>
@@ -615,7 +670,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
         <div className="hero-shade" />
         <div className="hero-content page-width">
           <p className="eyebrow light">{copy.eyebrow}</p>
-          <h1>{copy.title}</h1>
+          <h1><Words text={copy.title} /></h1>
           <p className="hero-intro">{copy.intro}</p>
           <div className="hero-buttons">
             <a className="button button-gold" href="#contact">{copy.heroPrimary}<span aria-hidden="true">↗</span></a>
@@ -626,17 +681,18 @@ export default function TravelBenPage({ language }: { language: Language }) {
           <div className="trust-badges">
             {copy.badges.map((badge, index) => <span key={badge}><i aria-hidden="true">{["א", "⌂", "●", "↝"][index]}</i>{badge}</span>)}
           </div>
-          <a className="scroll-cue" href="#tours"><span>{copy.scroll}</span><b aria-hidden="true">↓</b></a>
         </div>
+        <HeroStrip images={HERO_STRIP} />
         <a className="photo-credit" href="https://commons.wikimedia.org/wiki/File:Sofia_Center,_1000_Sofia,_Bulgaria_-_panoramio_(17).jpg" target="_blank" rel="noreferrer">{copy.photo}</a>
       </section>
 
       <section className="section tours-section" id="tours">
         <div className="page-width">
           <div className="section-heading split-heading">
-            <div><p className="eyebrow">{copy.toursKicker}</p><h2>{copy.toursTitle}</h2></div>
+            <div><p className="eyebrow">{copy.toursKicker}</p><h2><Words text={copy.toursTitle} /></h2></div>
             <p>{copy.toursIntro}</p>
           </div>
+          <div className="tours-panel">
           <div className="tour-grid">
             {copy.tours.map((tour, index) => (
               <article className={`tour-card tour-${index + 1} tour-photo-card`} key={tour.title}>
@@ -672,13 +728,14 @@ export default function TravelBenPage({ language }: { language: Language }) {
             </ul>
             <p className="price-note">{copy.priceDetails}</p>
           </div>
+          </div>
         </div>
       </section>
 
       <section className="section transfers-section" id="transfers">
         <div className="page-width">
           <div className="section-heading split-heading">
-            <div><p className="eyebrow">{tr.kicker}</p><h2>{tr.title}</h2></div>
+            <div><p className="eyebrow">{tr.kicker}</p><h2><Words text={tr.title} /></h2></div>
             <p>{tr.intro}</p>
           </div>
           <div className="transfer-grid">
@@ -721,7 +778,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
       <section className="section gallery-section" id="gallery">
         <div className="page-width">
           <div className="section-heading split-heading gallery-heading">
-            <div><p className="eyebrow">{copy.galleryKicker}</p><h2>{copy.galleryTitle}</h2></div>
+            <div><p className="eyebrow">{copy.galleryKicker}</p><h2><Words text={copy.galleryTitle} /></h2></div>
             <p>{copy.galleryIntro}</p>
           </div>
           <div className="gallery-grid">
@@ -736,36 +793,52 @@ export default function TravelBenPage({ language }: { language: Language }) {
                   height={photo.height}
                   loading="lazy"
                 />
-                <figcaption><span>0{index + 1}</span>{copy.galleryLabels[index]}</figcaption>
+                <figcaption><span>{String(index + 1).padStart(2, "0")}</span>{copy.galleryLabels[index]}</figcaption>
               </figure>
             ))}
           </div>
+          <figure className="gallery-wide">
+            <img src={GALLERY_PHOTOS[3].src} alt={copy.galleryPhotoAlts[3]} width={GALLERY_PHOTOS[3].width} height={GALLERY_PHOTOS[3].height} loading="lazy" />
+            <blockquote>“{copy.aboutQuote}”</blockquote>
+          </figure>
         </div>
       </section>
 
       <section className="about-section" id="about">
-        <div className="page-width about-grid">
-          <div className="guide-visual">
+        <div className="page-width about-top">
+          <p className="eyebrow">({copy.aboutKicker})</p>
+          <h2><Words text={copy.aboutTitle} /></h2>
+        </div>
+        <div className="page-width about-body">
+          <ul className="about-stats">
+            {copy.facts.slice(0, 3).map(([value, label]) => <li key={value}><strong>{value}</strong><span>{label}</span></li>)}
+          </ul>
+          <div className="about-photos">
             <img
-              className="guide-photo"
+              className="about-photo"
               src="/boyan-arie.webp"
               srcSet="/boyan-arie-700.webp 700w, /boyan-arie.webp 1400w"
-              sizes="(max-width: 980px) calc(100vw - 48px), 430px"
+              sizes="(max-width: 980px) 46vw, 300px"
               alt={copy.guidePhotoAlt}
               width="1400"
               height="1400"
               loading="lazy"
             />
-            <div className="route-line"><span>SOFIA</span><i /><span>120 KM</span></div>
+            <img
+              className="about-photo"
+              src="/tour-seven-rila-lakes.webp"
+              srcSet="/tour-seven-rila-lakes-640.webp 640w, /tour-seven-rila-lakes.webp 1200w"
+              sizes="(max-width: 980px) 46vw, 300px"
+              alt=""
+              width="1200"
+              height="901"
+              loading="lazy"
+            />
           </div>
-          <div className="guide-copy">
-            <p className="eyebrow light">{copy.aboutKicker}</p>
-            <h2>{copy.aboutTitle}</h2>
+          <div className="about-text">
             <p className="large-copy">{copy.aboutText}</p>
             <blockquote>“{copy.aboutQuote}”</blockquote>
-            <div className="fact-grid">
-              {copy.facts.map(([value, label]) => <div key={value}><strong>{value}</strong><span>{label}</span></div>)}
-            </div>
+            <a className="button button-dark" href="#contact">{copy.contact}<span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -773,23 +846,51 @@ export default function TravelBenPage({ language }: { language: Language }) {
       <section className="section car-section">
         <div className="page-width car-card">
           <div className="road-art" aria-hidden="true"><span>SOFIA</span><i /><b>→</b></div>
-          <div className="car-copy"><h2>{copy.carTitle}</h2><p>{copy.carText}</p></div>
+          <div className="car-copy"><h2><Words text={copy.carTitle} /></h2><p>{copy.carText}</p></div>
           <ul>{copy.carPoints.map((point) => <li key={point}><span aria-hidden="true">✓</span>{point}</li>)}</ul>
         </div>
       </section>
 
       <section className="section process-section" id="process">
         <div className="page-width">
-          <div className="section-heading centered"><p className="eyebrow">{copy.processKicker}</p><h2>{copy.processTitle}</h2></div>
+          <div className="section-heading centered"><p className="eyebrow">{copy.processKicker}</p><h2><Words text={copy.processTitle} /></h2></div>
           <div className="steps-grid">
-            {copy.steps.map(([title, text], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}
+            {copy.steps.map(([title, text], index) => <article key={title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{text}</p></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="section reviews-section" id="reviews">
+        <div className="page-width">
+          <div className="section-heading">
+            <div><p className="eyebrow">{REVIEWS[language].kicker}</p><h2><Words text={REVIEWS[language].title} /></h2></div>
+          </div>
+          <div className="reviews-grid">
+            {REVIEWS[language].items.map((quote, index) => (
+              <figure className="review-card" key={index}>
+                <img src={`/reviews/review-${index + 1}.webp`} alt={quote} width={REVIEW_SIZES[index][0]} height={REVIEW_SIZES[index][1]} loading="lazy" />
+                {language !== "he" && <blockquote>{quote}</blockquote>}
+                <figcaption>{REVIEWS[language].from}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="section faq-section" id="faq">
         <div className="page-width faq-grid">
-          <div className="faq-title"><p className="eyebrow">{copy.faqKicker}</p><h2>{copy.faqTitle}</h2><div className="faq-compass">✣</div></div>
+          <div className="faq-title">
+            <p className="eyebrow">{copy.faqKicker}</p>
+            <h2><Words text={copy.faqTitle} /></h2>
+            <div className="faq-visual">
+              <img src={GALLERY_PHOTOS[2].src} alt={copy.galleryPhotoAlts[2]} width={GALLERY_PHOTOS[2].width} height={GALLERY_PHOTOS[2].height} loading="lazy" />
+              <div className="faq-ask">
+                <strong>{FAQ_EXTRA[language].title}</strong>
+                <span>{FAQ_EXTRA[language].text}</span>
+                <a className="button button-dark" href="#contact">{FAQ_EXTRA[language].cta}<span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
           <div className="faq-list">
             {copy.faqs.map(([question, answer], index) => (
               <details key={question} open={index === 0}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>
@@ -802,7 +903,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
         <div className="page-width contact-grid">
           <div className="contact-copy">
             <p className="eyebrow light">{copy.ctaKicker}</p>
-            <h2>{copy.ctaTitle}</h2>
+            <h2><Words text={copy.ctaTitle} /></h2>
             <p>{copy.ctaText}</p>
             <a className="phone-link" href={`tel:+${PHONE}`}><small>{copy.direct}</small><strong>+359 89 793 2889</strong></a>
             <a className="mail-link" href="mailto:boianarie91@gmail.com">boianarie91@gmail.com</a>
@@ -883,6 +984,11 @@ export default function TravelBenPage({ language }: { language: Language }) {
       </section>
 
       <footer>
+        <div className="page-width footer-cta">
+          <p className="footer-label">{FOOTER_CTA[language]}</p>
+          <a className="footer-mail" href="mailto:boianarie91@gmail.com" dir="ltr">boianarie91@gmail.com<span aria-hidden="true">↗</span></a>
+          <img className="footer-float" src="/tour-seven-rila-lakes-640.webp" alt="" width="640" height="480" loading="lazy" />
+        </div>
         <div className="page-width footer-inner">
           <a className="brand footer-brand" href="#top" aria-label={ui.home}>
             <img className="brand-logo" src="/travel-ben-logo.svg" width="330" height="96" alt="Travel Ben — Private Bulgaria" />
@@ -890,6 +996,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
           <p>{copy.footer}</p>
           <div><a href={`https://wa.me/${PHONE}`} target="_blank" rel="noreferrer">WhatsApp</a><a href="mailto:boianarie91@gmail.com">Email</a></div>
         </div>
+        <div className="footer-wordmark" aria-hidden="true">TRAVEL BEN</div>
       </footer>
 
       <a
