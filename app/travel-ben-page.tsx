@@ -606,7 +606,6 @@ export default function TravelBenPage({ language }: { language: Language }) {
   function toggleTheme() {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem("travel-ben-theme", nextTheme);
     setTheme(nextTheme);
   }
 
