@@ -52,6 +52,42 @@ const GALLERY_PHOTOS = [
 
 const EXPLORE_PICKS = [0, 8, 5, 9];
 
+const TOUR_STORIES: Record<Language, { more: string; close: string; ask: string; stories: string[] }> = {
+  he: {
+    more: "קראו את הסיפור",
+    close: "סגירה",
+    ask: "ספרו לי על המסלול הזה",
+    stories: [
+      "סופיה היא אחת הבירות העתיקות באירופה. כאן שכנה סרדיקה הרומית, ושרידי הרחובות שלה עדיין נראים מתחת למרכז העיר. המוטו של העיר הוא ״גדלה ולא מזדקנת״, ובית הכנסת של סופיה, שנחנך ב-1909, הוא מבתי הכנסת הספרדיים הגדולים באירופה.",
+      "פלובדיב היא אחת הערים העתיקות באירופה שהיו מיושבות ברציפות. התיאטרון הרומי מהמאה ה-2 עדיין מארח הופעות, והבתים מתקופת התחייה הבולגרית בעיר העתיקה הם מהמאה ה-19. ב-2019 הייתה העיר בירת התרבות של אירופה.",
+      "שבעת אגמי רילה הם אגמים קרחוניים שנמצאים בגובה של כ-2,100 עד 2,500 מטר. לכל אגם יש שם לפי צורתו: העין, הדמעה, הכליה, התאומה, התלתן, אגם הדגים והאגם התחתון.",
+      "ולינגרד מכונה ״בירת הספא של הבלקן״ בזכות יותר מ-80 מעיינות מינרליים. העיירה שוכנת בהרי הרודופי, באוויר הרים נקי, ומתאימה ליום של מנוחה בלי למהר.",
+    ],
+  },
+  bg: {
+    more: "Прочетете историята",
+    close: "Затвори",
+    ask: "Попитайте за този маршрут",
+    stories: [
+      "София е една от най-старите столици в Европа. Тук е била римската Сердика, а следи от римските улици още се виждат под центъра. Девизът на града е „Расте, но не старее“, а Софийската синагога, открита през 1909 г., е сред най-големите сефарадски синагоги в Европа.",
+      "Пловдив е един от най-старите непрекъснато обитавани градове в Европа. Римският театър от II век още приема представления, а къщите от Възраждането в Стария град са от XIX век. През 2019 г. градът беше Европейска столица на културата.",
+      "Седемте рилски езера са ледникови и лежат на около 2100–2500 м надморска височина. Всяко има име според формата си: Окото, Сълзата, Бъбрека, Близнака, Трилистника, Рибното и Долното езеро.",
+      "Велинград е наричан СПА столицата на Балканите заради повече от 80 минерални извора. Градът е сред Родопите, във въздух, чист като в планина, и е подходящ за ден на почивка без бързане.",
+    ],
+  },
+  en: {
+    more: "Read the story",
+    close: "Close",
+    ask: "Ask about this tour",
+    stories: [
+      "Sofia is one of Europe’s oldest capitals. Roman Serdica stood here, and traces of its streets are still visible beneath the centre. The city’s motto is “Grows but doesn’t age”, and the Sofia Synagogue, opened in 1909, is among the largest Sephardic synagogues in Europe.",
+      "Plovdiv is one of Europe’s oldest continuously inhabited cities. Its 2nd-century Roman theatre still hosts performances, and the Revival-era houses of the Old Town date from the 19th century. In 2019 the city was a European Capital of Culture.",
+      "The Seven Rila Lakes are glacial lakes lying at roughly 2,100–2,500 m above sea level. Each is named for its shape: the Eye, the Tear, the Kidney, the Twin, the Trefoil, the Fish Lake and the Lower Lake.",
+      "Velingrad is called the spa capital of the Balkans for its more than 80 mineral springs. The town sits in the Rhodope mountains, in clean mountain air, and suits a day of rest without hurrying.",
+    ],
+  },
+};
+
 const LANGUAGE_ROUTES: Record<Language, string> = { he: "/", bg: "/bg/", en: "/en/" };
 
 const uiText = {
@@ -593,6 +629,7 @@ export default function TravelBenPage({ language }: { language: Language }) {
   const [service, setService] = useState<Service>("tour");
   const [transferType, setTransferType] = useState<TransferType>("sofia");
   const [trip, setTrip] = useState<Trip>("oneway");
+  const [openTour, setOpenTour] = useState<number | null>(null);
   const copy = content[language];
   const ui = uiText[language];
   const tr = copy.transfers;
@@ -604,6 +641,22 @@ export default function TravelBenPage({ language }: { language: Language }) {
   function pickTransfer(type: TransferType) {
     setService("transfer");
     setTransferType(type);
+  }
+
+  useEffect(() => {
+    if (openTour === null) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setOpenTour(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openTour]);
+
+  function askAboutTour(title: string) {
+    setOpenTour(null);
+    setService("tour");
+    window.setTimeout(() => {
+      const field = document.getElementById("interests") as HTMLTextAreaElement | null;
+      if (field && !field.value.trim()) field.value = title;
+    }, 0);
   }
 
   useEffect(() => {
@@ -727,8 +780,28 @@ export default function TravelBenPage({ language }: { language: Language }) {
           <div className="tours-panel">
           <div className="tour-grid">
             {copy.tours.map((tour, index) => (
-              <article className={`tour-card tour-${index + 1} tour-photo-card`} key={tour.title}>
+              <article
+                className={`tour-card tour-${index + 1} tour-photo-card${openTour === index ? " is-open" : ""}`}
+                key={tour.title}
+                onClick={(event) => {
+                  if ((event.target as HTMLElement).closest("a, button")) return;
+                  setOpenTour(openTour === index ? null : index);
+                }}
+              >
                 <div className="tour-number">{tour.no}</div>
+                <button
+                  type="button"
+                  className="tour-more"
+                  aria-expanded={openTour === index}
+                  aria-controls={`tour-story-${index}`}
+                  aria-label={openTour === index ? TOUR_STORIES[language].close : `${TOUR_STORIES[language].more}: ${tour.title}`}
+                  onClick={() => setOpenTour(openTour === index ? null : index)}
+                ><span aria-hidden="true">+</span></button>
+                <div className="tour-story" id={`tour-story-${index}`} role="region" aria-label={tour.title} aria-hidden={openTour !== index}>
+                  <h4>{tour.title}</h4>
+                  <p>{TOUR_STORIES[language].stories[index]}</p>
+                  <a className="tour-story-cta" href="#contact" tabIndex={openTour === index ? 0 : -1} onClick={() => askAboutTour(tour.title)}>{TOUR_STORIES[language].ask}<span aria-hidden="true">↗</span></a>
+                </div>
                 <img
                   className="tour-card-photo"
                   src={TOUR_PHOTOS[index]}
